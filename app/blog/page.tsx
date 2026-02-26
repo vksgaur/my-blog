@@ -6,7 +6,7 @@ export const metadata = {
 }
 
 export default async function BlogPage() {
-  const posts = await client.fetch(allPostsQuery)
+  const posts = await client.fetch(allPostsQuery).catch(() => [])
 
   return (
     <div className="max-w-2xl mx-auto px-4 py-16">

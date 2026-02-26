@@ -4,8 +4,12 @@ import { client, postBySlugQuery, allPostSlugsQuery } from '@/lib/sanity'
 import CustomPortableText from '@/components/CustomPortableText'
 
 export async function generateStaticParams() {
-  const slugs = await client.fetch(allPostSlugsQuery)
-  return slugs.map((s: { slug: string }) => ({ slug: s.slug }))
+  try {
+    const slugs = await client.fetch(allPostSlugsQuery)
+    return slugs.map((s: { slug: string }) => ({ slug: s.slug }))
+  } catch {
+    return []
+  }
 }
 
 export async function generateMetadata({

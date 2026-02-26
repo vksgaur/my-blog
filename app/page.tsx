@@ -3,7 +3,7 @@ import PostCard from '@/components/PostCard'
 import { client, latestPostsQuery } from '@/lib/sanity'
 
 export default async function Home() {
-  const posts = await client.fetch(latestPostsQuery)
+  const posts = await client.fetch(latestPostsQuery).catch(() => [])
 
   return (
     <div className="max-w-2xl mx-auto px-4 py-16">
